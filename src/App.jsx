@@ -7,14 +7,19 @@ function App() {
   const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
   const [messages, setMessages] = useState(dummyMessages);
   const currentMessages = messages[selectedChatId];
+
   return (
-    <div>
-      <ChatList
-        chats={dummyChats}
-        selectedChatId={selectedChatId}
-        onSelect={setSelectedChatId}
-      />
-      <MessageWindow messages={currentMessages} />
+    <div className="spp">
+      <div className="chat-list">
+        <ChatList
+          chats={dummyChats}
+          selectedChatId={selectedChatId}
+          onSelect={setSelectedChatId}
+        />
+      </div>
+      <div className="message-Window">
+        <MessageWindow messages={currentMessages} />
+      </div>
     </div>
   );
 }
