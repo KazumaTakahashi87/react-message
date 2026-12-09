@@ -9,6 +9,11 @@ function App() {
   const [messages, setMessages] = useState(dummyMessages);
   const currentMessages = messages[selectedChatId];
 
+  const chats = dummyChats.map((chat) => {
+    const list = messages[chat.id];
+    return { ...chat, lastMessage: list[list.length - 1] };
+  });
+
   const handleSend = (text) => {
     const newMessage = {
       id: crypto.randomUUID(),
@@ -27,12 +32,12 @@ function App() {
     <div className="flex h-screen">
       <div className="w-72 border-r border-gray-300 overflow-y-auto">
         <ChatList
-          chats={dummyChats}
+          chats={chats}
           selectedChatId={selectedChatId}
           onSelect={setSelectedChatId}
         />
       </div>
-      <div className="flex-1 p-4">
+      <div className="flex-1 flex flex-col min-h-0">
         <MessageWindow messages={currentMessages} />
         <MessageInput onSend={handleSend} />
       </div>

@@ -2,7 +2,7 @@ import { format } from "date-fns";
 
 function MessageWindow({ messages }) {
   return (
-    <div>
+    <div className="flex-1 overflow-y-auto p-4">
       {messages.map((message) => {
         const isMine = message.sender.id === "current";
         return (
