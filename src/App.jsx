@@ -9,15 +9,15 @@ function App() {
   const currentMessages = messages[selectedChatId];
 
   return (
-    <div className="spp">
-      <div className="chat-list">
+    <div className="flex h-screen">
+      <div className="w-72 border-r border-gray-300 overflow-y-auto">
         <ChatList
           chats={dummyChats}
           selectedChatId={selectedChatId}
           onSelect={setSelectedChatId}
         />
       </div>
-      <div className="message-Window">
+      <div className="flex-1 p-4">
         <MessageWindow messages={currentMessages} />
       </div>
     </div>
