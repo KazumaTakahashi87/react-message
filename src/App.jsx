@@ -1,12 +1,27 @@
 import MessageWindow from "./components/MessageWindow";
 import { useState } from "react";
-import { dummyChats, dummyMessages } from "./data";
+import { dummyChats, dummyMessages, currentUser } from "./data";
 import ChatList from "./components/ChatList";
+import MessageInput from "./components/MessageInput";
 
 function App() {
   const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
   const [messages, setMessages] = useState(dummyMessages);
   const currentMessages = messages[selectedChatId];
+
+  const handleSend = (text) => {
+    const newMessage = {
+      id: crypto.randomUUID(),
+      content: text,
+      sender: currentUser,
+      timestamp: new Date(),
+      isRead: true,
+    };
+    setMessages({
+      ...messages,
+      [selectedChatId]: [...messages[selectedChatId], newMessage],
+    });
+  };
 
   return (
     <div className="flex h-screen">
@@ -19,6 +34,7 @@ function App() {
       </div>
       <div className="flex-1 p-4">
         <MessageWindow messages={currentMessages} />
+        <MessageInput onSend={handleSend} />
       </div>
     </div>
   );
