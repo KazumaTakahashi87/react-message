@@ -28,6 +28,16 @@ function App() {
     });
   };
 
+  const handleDelete = (messageId) => {
+    if (!window.confirm("本当に削除しますか？")) return;
+    setMessages({
+      ...messages,
+      [selectedChatId]: messages[selectedChatId].filter(
+        (message) => message.id !== messageId,
+      ),
+    });
+  };
+
   return (
     <div className="flex h-screen">
       <div className="w-72 border-r border-gray-300 overflow-y-auto">
@@ -38,7 +48,7 @@ function App() {
         />
       </div>
       <div className="flex-1 flex flex-col min-h-0">
-        <MessageWindow messages={currentMessages} />
+        <MessageWindow messages={currentMessages} onDelete={handleDelete} />
         <MessageInput onSend={handleSend} />
       </div>
     </div>
