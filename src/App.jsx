@@ -1,122 +1,87 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import MessageWindow from "./components/MessageWindow";
+import { useState } from "react";
+import { dummyChats, dummyMessages, currentUser } from "./data";
+import ChatList from "./components/ChatList";
+import MessageInput from "./components/MessageInput";
+import EditModal from "./components/EditModal";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
+  const [messages, setMessages] = useState(dummyMessages);
+  const [editingMessage, setEditingMessage] = useState(null);
+  const currentMessages = messages[selectedChatId];
+
+  const chats = dummyChats.map((chat) => {
+    const list = messages[chat.id];
+    return { ...chat, lastMessage: list[list.length - 1] };
+  });
+
+  const handleSend = (text) => {
+    const newMessage = {
+      id: crypto.randomUUID(),
+      content: text,
+      sender: currentUser,
+      timestamp: new Date(),
+      isRead: true,
+    };
+    setMessages({
+      ...messages,
+      [selectedChatId]: [...messages[selectedChatId], newMessage],
+    });
+  };
+
+  const handleDelete = (messageId) => {
+    if (!window.confirm("本当に削除しますか？")) return;
+    setMessages({
+      ...messages,
+      [selectedChatId]: messages[selectedChatId].filter(
+        (message) => message.id !== messageId,
+      ),
+    });
+  };
+
+  const handleEditSave = (newContent) => {
+    const trimmed = newContent.trim();
+    if (trimmed === "") return;
+    setMessages({
+      ...messages,
+      [selectedChatId]: messages[selectedChatId].map((message) =>
+        message.id === editingMessage.id
+          ? { ...message, content: trimmed }
+          : message,
+      ),
+    });
+    setEditingMessage(null);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="flex h-screen">
+      <div className="w-72 border-r border-gray-300 overflow-y-auto">
+        <ChatList
+          chats={chats}
+          selectedChatId={selectedChatId}
+          onSelect={setSelectedChatId}
+        />
+      </div>
+      <div className="flex-1 flex flex-col min-h-0">
+        <MessageWindow
+          messages={currentMessages}
+          onDelete={handleDelete}
+          onEdit={setEditingMessage}
+        />
+        <MessageInput onSend={handleSend} />
+      </div>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {editingMessage && (
+        <EditModal
+          key={editingMessage.id}
+          message={editingMessage}
+          onSave={handleEditSave}
+          onCancel={() => setEditingMessage(null)}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
