@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 
-function MessageWindow({ messages, onDelete }) {
+function MessageWindow({ messages, onDelete, onEdit }) {
   return (
     <div className="flex-1 overflow-y-auto p-4">
       {messages.map((message) => {
@@ -18,12 +18,20 @@ function MessageWindow({ messages, onDelete }) {
               {format(message.timestamp, "HH:mm")}
             </div>
             {isMine && (
-              <button
-                className="text-xs text-red-500 underline"
-                onClick={() => onDelete(message.id)}
-              >
-                削除
-              </button>
+              <>
+                <button
+                  className="text-xs text-blue-500 underline mr-2"
+                  onClick={() => onEdit(message)}
+                >
+                  編集
+                </button>
+                <button
+                  className="text-xs text-red-500 underline"
+                  onClick={() => onDelete(message.id)}
+                >
+                  削除
+                </button>
+              </>
             )}
           </div>
         );

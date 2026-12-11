@@ -3,10 +3,12 @@ import { useState } from "react";
 import { dummyChats, dummyMessages, currentUser } from "./data";
 import ChatList from "./components/ChatList";
 import MessageInput from "./components/MessageInput";
+import EditModal from "./components/EditModal";
 
 function App() {
   const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
   const [messages, setMessages] = useState(dummyMessages);
+  const [editingMessage, setEditingMessage] = useState(null);
   const currentMessages = messages[selectedChatId];
 
   const chats = dummyChats.map((chat) => {
@@ -38,6 +40,20 @@ function App() {
     });
   };
 
+  const handleEditSave = (newContent) => {
+    const trimmed = newContent.trim();
+    if (trimmed === "") return;
+    setMessages({
+      ...messages,
+      [selectedChatId]: messages[selectedChatId].map((message) =>
+        message.id === editingMessage.id
+          ? { ...message, content: trimmed }
+          : message,
+      ),
+    });
+    setEditingMessage(null);
+  };
+
   return (
     <div className="flex h-screen">
       <div className="w-72 border-r border-gray-300 overflow-y-auto">
@@ -48,9 +64,22 @@ function App() {
         />
       </div>
       <div className="flex-1 flex flex-col min-h-0">
-        <MessageWindow messages={currentMessages} onDelete={handleDelete} />
+        <MessageWindow
+          messages={currentMessages}
+          onDelete={handleDelete}
+          onEdit={setEditingMessage}
+        />
         <MessageInput onSend={handleSend} />
       </div>
+
+      {editingMessage && (
+        <EditModal
+          key={editingMessage.id}
+          message={editingMessage}
+          onSave={handleEditSave}
+          onCancel={() => setEditingMessage(null)}
+        />
+      )}
     </div>
   );
 }
