@@ -8,7 +8,7 @@ function MessageWindow({ messages, onDelete, onEdit }) {
         return (
           <div key={message.id} className={isMine ? "text-right" : "text-left"}>
             <p
-              className={`inline-block px-3 py-2 rounded-xl ${
+              className={`inline-block px-3 py-2 rounded-xl whitespace-pre-wrap text-left ${
                 isMine ? "bg-green-200" : "bg-gray-200"
               }`}
             >
