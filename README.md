@@ -1,16 +1,29 @@
-# React + Vite
+# react-message
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React で作った、チャットアプリです。
 
-Currently, two official plugins are available:
+## 機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- チャット一覧の表示（相手の名前、直近のメッセージ、時刻）
+- チャットの選択と、メッセージの表示
+- メッセージの送信（Enter で送信、Shift + Enter で改行）
+- メッセージの削除（確認ダイアログつき）
+- メッセージの編集（モーダルで編集、空では保存できない）
 
-## React Compiler
+## 使用技術
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- Tailwind CSS
+- date-fns
 
-## Expanding the ESLint configuration
+## 起動方法
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    npm install
+    npm run dev
+
+## 工夫した点
+
+- 送信するメッセージが、左の一覧の直近メッセージにも反映されるようにしたこと
+- 日本語入力の変換中に、Enter を押しても、送信されないようにしたこと
+- 編集を、別のコンポーネント（モーダル）に分けたこと
